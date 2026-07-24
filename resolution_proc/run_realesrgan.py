@@ -39,7 +39,7 @@ def main():
             realesrgan_exe,
             "-i", str(img_path),
             "-o", str(output_path),
-            "-n", model,
+            "-m", model,
             "-s", scale,
             "-g", gpu
         ]
