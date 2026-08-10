@@ -7,7 +7,7 @@ def parse_args():
     parser = argparse.ArgumentParser(description="Real-ESRGANによる一括アップスケール処理")
     parser.add_argument("-i", "--input-dir", type=Path, required=True, help="入力画像フォルダのパス")
     parser.add_argument("-o", "--output-dir", type=Path, required=True, help="出力画像フォルダのパス")
-    parser.add_argument("-m", "--model", type=str, default="realesrgan-x4plus", help="使用するモデル名 (例: realesrgan-x4plus)")
+    parser.add_argument("-n", "--model", type=str, default="realesrgan-x4plus", help="使用するモデル名 (例: realesrgan-x4plus)")
     parser.add_argument("-s", "--scale", type=str, default="4", help="アップスケール倍率 (例: 2 or 4)")
     parser.add_argument("-g", "--gpu", type=str, default="0", help="使用GPU番号（0 or 1）")
     return parser.parse_args()
@@ -39,7 +39,7 @@ def main():
             realesrgan_exe,
             "-i", str(img_path),
             "-o", str(output_path),
-            "-m", model,
+            "-n", model,
             "-s", scale,
             "-g", gpu
         ]
