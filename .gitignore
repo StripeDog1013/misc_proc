@@ -178,3 +178,21 @@ cython_debug/
 
 # MacOS
 *.DS_store
+
+# Images
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.bmp
+*.tif
+*.tiff
+*.webp
+*.svg
+*.ico
+*.avif
+*.heic
+*.heif
+
+# Visual Studio Code
+.vscode/
