@@ -1,0 +1,30 @@
+name: Windows and macOS
+
+on: workflow_dispatch
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-15, macos-15-intel]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    env:
+      PYTHONUTF8: "1"
+      YOLO_OFFLINE: "true"
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v10
+        with:
+          enable-cache: false
+      - run: uv sync --locked
+      - run: uv pip check
+      - run: uv run --locked python -m unittest discover -s tests -v
+      - run: uv run --locked python melco_stock/melco.py --help
+      - run: uv run --locked python web_cam/web_cam_yolo26.py --help

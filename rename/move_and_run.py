@@ -1,50 +1,30 @@
-import os
-import subprocess
-import sys
-from pathlib import Path
-import glob
 import shutil
-import time
+from pathlib import Path
 
-# ホームディレクトリを取得
-home_dir = Path.home()
+from misc_proc.onedrive import onedrive_root
+from misc_proc.rename import rename_timestamps
 
-# 移動元と移動先のパスを作成
-src_pattern = home_dir / "Downloads/img/*"
-dst_dir = home_dir / "OneDrive" / "8_upload"
-cnt_success = cnt_failed = 0
-cnt_total = 0
-delay = 1.5
 
-print("\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━")
-print("Move img ===> 8_upload")
-print("====================================")
+def main():
+    source = Path.home() / "Downloads/img"
+    destination = onedrive_root() / "8_upload"
+    destination.mkdir(exist_ok=True)
 
-# ファイル移動処理（成功、失敗でそれぞれカウント）
-for src_file in glob.glob(str(src_pattern)):
-    
-    if os.path.isfile(src_file):
+    moved = failed = 0
+    for file in source.glob("*"):
+        if not file.is_file() or file.name.startswith("."):
+            continue
         try:
-            shutil.move(src_file, dst_dir)
-            print(f"Moved: {Path(src_file).name}")
-            cnt_success += 1
-        except Exception as e:
-            cnt_failed += 1
+            shutil.move(file, destination)
+            print(f"Moved: {file.name}")
+            moved += 1
+        except OSError as exc:
+            print(f"移動失敗: {file.name} ({exc})")
+            failed += 1
 
-# 処理ファイル数の合算
-cnt_total = cnt_success + cnt_failed
+    print(f"成功: {moved}｜失敗: {failed}｜合計: {moved + failed}")
+    rename_timestamps(destination, verbose=True)
 
-if not cnt_total:
-    print("フォルダ内が空です")
-    
-print("====================================")
-print(f"成功: {cnt_success:3d}｜失敗: {cnt_failed:3d} ===> 合計: {cnt_total:3d}")
-print("━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n")
-time.sleep(1.5)
-print("━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━")
-print("run WinMacUnixTinemeRenamer.py")
-print("============================================")
 
-# Pythonスクリプトの実行
-script_path = Path(__file__).with_name("WinMacUnixTinemeRenamer.py")
-subprocess.run([sys.executable, str(script_path), "-v"], check=True)
+if __name__ == "__main__":
+    main()
