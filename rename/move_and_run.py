@@ -1,5 +1,6 @@
 import os
 import subprocess
+import sys
 from pathlib import Path
 import glob
 import shutil
@@ -45,5 +46,5 @@ print("run WinMacUnixTinemeRenamer.py")
 print("============================================")
 
 # Pythonスクリプトの実行
-script_path = Path("C:/Dev/python/misc_proc/rename/WinMacUnixTinemeRenamer.py")
-subprocess.run(["python", str(script_path), "-v"], check=True)
+script_path = Path(__file__).with_name("WinMacUnixTinemeRenamer.py")
+subprocess.run([sys.executable, str(script_path), "-v"], check=True)

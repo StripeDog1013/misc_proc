@@ -9,7 +9,7 @@ def parse_arguments():
     parser = argparse.ArgumentParser(description='積立シミュレーション（株価変動＋賞与対応）')
     parser.add_argument('-c', '--contribution', type=int, metavar=('個人'), default=5000, help='個人拠出額（毎月）')
     parser.add_argument('-b', '--bonus', type=int, default=10000, help='賞与時（6月・12月）の拠出額')
-    parser.add_argument('-r', '--ratio', type=float, default=5.5, help='奨励金率（%）')
+    parser.add_argument('-r', '--ratio', type=float, default=5.5, help='奨励金率（%%）')
     return parser.parse_args()
 
 
